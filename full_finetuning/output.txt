@@ -1,0 +1,522 @@
+🔍 RUNNING DATA PREPROCESSING DEMO
+   💡 This section demonstrates the data preprocessing pipeline
+🔧 INITIALIZING DATA PREPROCESSOR
+   📦 Loading tokenizer for model: google/flan-t5-large
+   📏 Max input length: 318 tokens
+   📏 Max target length: 256 tokens
+   🔧 Added 11 JSON structure tokens to vocabulary
+   ✅ Tokenizer loaded! Vocab size: 32109
+   🔤 Special tokens: PAD=<pad>, EOS=</s>
+   💡 DATA FLOW: Raw text → Tokenizer → Numerical tokens for model
+
+📁 LOADING DATASET FILES
+   📄 Training data path: ../dataset/train_pairs.json
+   📄 Test data path: ../dataset/test_pairs.json
+   ✅ Training samples loaded: 5132
+   ✅ Test samples loaded: 1276
+
+   🔍 SAMPLE DATA STRUCTURE:
+      📝 NLQ: Get all temperature readings from device 'thermostat-001' above 25 degrees in the last hour....
+      🏷️  Domain: IoT Device Data
+      🗺️  Mapping exists: True
+      🔍 Query type: <class 'dict'>
+
+📊 ANALYZING DATASET STATISTICS
+
+=== 📈 DATASET ANALYSIS RESULTS ===
+   🌍 Unique domains: 195
+   📏 Average NLQ length: 11.91 words
+   📏 Average query length: 13.15 words
+   📐 Max NLQ length: 29 words
+   📐 Max query length: 30 words
+
+   🏆 TOP 5 DOMAINS BY FREQUENCY:
+      🔹 Financial Transactions: 439 samples (8.6%)
+      🔹 Customer Support Tickets: 395 samples (7.7%)
+      🔹 Real Estate Listings: 373 samples (7.3%)
+      🔹 Employee Directory: 331 samples (6.4%)
+      🔹 Healthcare Patient Records: 290 samples (5.7%)
+
+   ⚠️  POTENTIAL ISSUES:
+      📝 Long NLQs (>50 words): 0 samples
+      🔍 Long queries (>50 words): 0 samples
+   💡 DATA FLOW: Raw data → Statistical analysis → Insights for preprocessing
+   💡 DATA FLOW: JSON files → Python dictionaries → Ready for processing
+
+🗂️  PREPARING HUGGING FACE DATASETS
+   🔄 Converting training data format...
+   🔄 Converting test data format...
+   ✅ Training data formatted: 5132 samples
+   ✅ Test data formatted: 1276 samples
+   🔍 Checking data type consistency...
+      📊 Training query types (sample): {'str'}
+      📊 Test query types (sample): {'str'}
+      🔍 Sample training query: {"query":{"bool":{"must":[{"term":{"device_id":"thermostat-001"}},{"term":{"sensor_type":"temperatur...
+      🔍 Sample test query: {"query":{"bool":{"must":[{"term":{"is_online":true}},{"term":{"price":0}}],"filter":{"range":{"star...
+   📦 Creating Hugging Face Dataset objects...
+   📊 Dataset info:
+      📝 Training dataset columns: ['NLQ', 'domain', 'mapping_meta', 'query']
+      📝 Training dataset features: {'NLQ': Value(dtype='string', id=None), 'domain': Value(dtype='string', id=None), 'mapping_meta': Value(dtype='string', id=None), 'query': Value(dtype='string', id=None)}
+   🔄 Applying tokenization preprocessing to training data...
+Preprocessing training data:   0%|          | 0/5132 [00:00<?, ? examples/s]Preprocessing training data:  19%|█▉        | 1000/5132 [00:00<00:00, 4910.10 examples/s]Preprocessing training data:  39%|███▉      | 2000/5132 [00:00<00:00, 5278.19 examples/s]Preprocessing training data:  58%|█████▊    | 3000/5132 [00:00<00:00, 5545.89 examples/s]Preprocessing training data:  78%|███████▊  | 4000/5132 [00:00<00:00, 5704.17 examples/s]Preprocessing training data:  97%|█████████▋| 5000/5132 [00:00<00:00, 5747.71 examples/s]Preprocessing training data: 100%|██████████| 5132/5132 [00:00<00:00, 5569.73 examples/s]
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+
+   🔧 SAMPLE PROMPT #1:
+      📝 Input NLQ: Get all temperature readings from device 'thermostat-001' above 25 degrees in th...
+      🏷️  Domain: IoT Device Data
+      📄 Prompt length: 989 characters
+      💡 DATA FLOW: NLQ + Domain + Context → Structured instruction prompt
+
+   🔧 SAMPLE PROMPT #2:
+      📝 Input NLQ: Find all offline humidity sensors in the 'warehouse-A' area....
+      🏷️  Domain: IoT Device Data
+      📄 Prompt length: 957 characters
+      💡 DATA FLOW: NLQ + Domain + Context → Structured instruction prompt
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: IoT Device Data
+Context: {'properties': {'device_id': {'type': 'keywo...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":[{"term":{"device_id":"thermostat-001"}},{"term":{"sensor_type":"temperatur...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=218, max=318
+      📏 Target token lengths: min=16, max=188
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: IoT Sensor Data
+Context: {'properties': {'sensor_id': {'type': 'keywo...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":{"term":{"reading_type":"outdoor"}},"filter":[{"range":{"temperature":{"gt"...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=218, max=318
+      📏 Target token lengths: min=18, max=163
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: E-commerce Product Catalog
+Context: {'properties': {'product_id': {'t...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":[{"term":{"category":"Laptops"}},{"range":{"price":{"lt":1000}}},{"range":{...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=247, max=318
+      📏 Target token lengths: min=16, max=146
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: E-commerce Product Catalog
+Context: {'properties': {'product_id': {'t...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":{"match":{"name":"laptop"}},"filter":[{"range":{"price":{"lt":1000}}},{"ran...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=317, max=318
+      📏 Target token lengths: min=16, max=145
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: E-commerce Products
+Context: {'properties': {'product_id': {'type': '...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"term":{"brand":"Apple"}},"sort":[{"price":{"order":"desc"}}]}...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=301, max=318
+      📏 Target token lengths: min=16, max=150
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 132 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 132 input prompts
+   ✅ Created 132 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: Customer Support Tickets
+Context: {'properties': {'ticket_id': {'type...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":{"match":{"description":"login issues"}},"filter":{"range":{"created_date":...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=318, max=318
+      📏 Target token lengths: min=17, max=167
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+   🔄 Applying tokenization preprocessing to test data...
+Preprocessing test data:   0%|          | 0/1276 [00:00<?, ? examples/s]Preprocessing test data:  78%|███████▊  | 1000/1276 [00:00<00:00, 5977.32 examples/s]Preprocessing test data: 100%|██████████| 1276/1276 [00:00<00:00, 5881.04 examples/s]
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: Event Management
+Context: {'properties': {'event_id': {'type': 'keywo...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":[{"term":{"is_online":true}},{"term":{"price":0}}],"filter":{"range":{"star...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=224, max=318
+      📏 Target token lengths: min=14, max=156
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 276 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 276 input prompts
+   ✅ Created 276 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: Customer Support Tickets
+Context: {'properties': {'ticket_id': {'type...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":[{"term":{"status":"open"}},{"term":{"priority":"high"}}]}}}...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=276, max=318
+      📏 Target token lengths: min=18, max=173
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+   ✅ Preprocessing complete!
+      📊 Final training dataset: 5132 samples
+      📊 Final test dataset: 1276 samples
+      🔤 Features: {'input_ids': Sequence(feature=Value(dtype='int32', id=None), length=-1, id=None), 'attention_mask': Sequence(feature=Value(dtype='int8', id=None), length=-1, id=None), 'labels': Sequence(feature=Value(dtype='int64', id=None), length=-1, id=None)}
+   💡 DATA FLOW: Raw dictionaries → HF Dataset → Tokenized → Ready for training
+
+📊 PREPROCESSING RESULTS:
+   📦 Processed datasets: DatasetDict({
+    train: Dataset({
+        features: ['input_ids', 'attention_mask', 'labels'],
+        num_rows: 5132
+    })
+    test: Dataset({
+        features: ['input_ids', 'attention_mask', 'labels'],
+        num_rows: 1276
+    })
+})
+   📈 Training samples: 5132
+   📈 Test samples: 1276
+   💡 Data is now ready for model training!
+🚀 ===============================================
+🚀   FLAN-T5 FINE-TUNING PIPELINE STARTING
+🚀 ===============================================
+
+🔧 === STEP 1: DATA PREPARATION ===
+   🎯 GOAL: Load, analyze, and preprocess the training data
+🔧 INITIALIZING DATA PREPROCESSOR
+   📦 Loading tokenizer for model: google/flan-t5-large
+   📏 Max input length: 318 tokens
+   📏 Max target length: 256 tokens
+   🔧 Added 11 JSON structure tokens to vocabulary
+   ✅ Tokenizer loaded! Vocab size: 32109
+   🔤 Special tokens: PAD=<pad>, EOS=</s>
+   💡 DATA FLOW: Raw text → Tokenizer → Numerical tokens for model
+
+📁 LOADING DATASET FILES
+   📄 Training data path: ../dataset/train_pairs.json
+   📄 Test data path: ../dataset/test_pairs.json
+   ✅ Training samples loaded: 5132
+   ✅ Test samples loaded: 1276
+
+   🔍 SAMPLE DATA STRUCTURE:
+      📝 NLQ: Get all temperature readings from device 'thermostat-001' above 25 degrees in the last hour....
+      🏷️  Domain: IoT Device Data
+      🗺️  Mapping exists: True
+      🔍 Query type: <class 'dict'>
+
+📊 ANALYZING DATASET STATISTICS
+
+=== 📈 DATASET ANALYSIS RESULTS ===
+   🌍 Unique domains: 195
+   📏 Average NLQ length: 11.91 words
+   📏 Average query length: 13.15 words
+   📐 Max NLQ length: 29 words
+   📐 Max query length: 30 words
+
+   🏆 TOP 5 DOMAINS BY FREQUENCY:
+      🔹 Financial Transactions: 439 samples (8.6%)
+      🔹 Customer Support Tickets: 395 samples (7.7%)
+      🔹 Real Estate Listings: 373 samples (7.3%)
+      🔹 Employee Directory: 331 samples (6.4%)
+      🔹 Healthcare Patient Records: 290 samples (5.7%)
+
+   ⚠️  POTENTIAL ISSUES:
+      📝 Long NLQs (>50 words): 0 samples
+      🔍 Long queries (>50 words): 0 samples
+   💡 DATA FLOW: Raw data → Statistical analysis → Insights for preprocessing
+   💡 DATA FLOW: JSON files → Python dictionaries → Ready for processing
+
+🗂️  PREPARING HUGGING FACE DATASETS
+   🔄 Converting training data format...
+   🔄 Converting test data format...
+   ✅ Training data formatted: 5132 samples
+   ✅ Test data formatted: 1276 samples
+   🔍 Checking data type consistency...
+      📊 Training query types (sample): {'str'}
+      📊 Test query types (sample): {'str'}
+      🔍 Sample training query: {"query":{"bool":{"must":[{"term":{"device_id":"thermostat-001"}},{"term":{"sensor_type":"temperatur...
+      🔍 Sample test query: {"query":{"bool":{"must":[{"term":{"is_online":true}},{"term":{"price":0}}],"filter":{"range":{"star...
+   📦 Creating Hugging Face Dataset objects...
+   📊 Dataset info:
+      📝 Training dataset columns: ['NLQ', 'domain', 'mapping_meta', 'query']
+      📝 Training dataset features: {'NLQ': Value(dtype='string', id=None), 'domain': Value(dtype='string', id=None), 'mapping_meta': Value(dtype='string', id=None), 'query': Value(dtype='string', id=None)}
+   🔄 Applying tokenization preprocessing to training data...
+Preprocessing training data:   0%|          | 0/5132 [00:00<?, ? examples/s]Preprocessing training data:  19%|█▉        | 1000/5132 [00:00<00:03, 1352.09 examples/s]Preprocessing training data:  39%|███▉      | 2000/5132 [00:01<00:02, 1387.16 examples/s]Preprocessing training data:  58%|█████▊    | 3000/5132 [00:02<00:01, 1378.53 examples/s]Preprocessing training data:  78%|███████▊  | 4000/5132 [00:02<00:00, 1395.57 examples/s]Preprocessing training data:  97%|█████████▋| 5000/5132 [00:03<00:00, 1252.35 examples/s]Preprocessing training data: 100%|██████████| 5132/5132 [00:03<00:00, 1309.65 examples/s]
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+
+   🔧 SAMPLE PROMPT #1:
+      📝 Input NLQ: Get all temperature readings from device 'thermostat-001' above 25 degrees in th...
+      🏷️  Domain: IoT Device Data
+      📄 Prompt length: 989 characters
+      💡 DATA FLOW: NLQ + Domain + Context → Structured instruction prompt
+
+   🔧 SAMPLE PROMPT #2:
+      📝 Input NLQ: Find all offline humidity sensors in the 'warehouse-A' area....
+      🏷️  Domain: IoT Device Data
+      📄 Prompt length: 957 characters
+      💡 DATA FLOW: NLQ + Domain + Context → Structured instruction prompt
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: IoT Device Data
+Context: {'properties': {'device_id': {'type': 'keywo...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":[{"term":{"device_id":"thermostat-001"}},{"term":{"sensor_type":"temperatur...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=218, max=318
+      📏 Target token lengths: min=16, max=188
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: IoT Sensor Data
+Context: {'properties': {'sensor_id': {'type': 'keywo...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":{"term":{"reading_type":"outdoor"}},"filter":[{"range":{"temperature":{"gt"...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=218, max=318
+      📏 Target token lengths: min=18, max=163
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: E-commerce Product Catalog
+Context: {'properties': {'product_id': {'t...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":[{"term":{"category":"Laptops"}},{"range":{"price":{"lt":1000}}},{"range":{...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=247, max=318
+      📏 Target token lengths: min=16, max=146
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: E-commerce Product Catalog
+Context: {'properties': {'product_id': {'t...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":{"match":{"name":"laptop"}},"filter":[{"range":{"price":{"lt":1000}}},{"ran...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=317, max=318
+      📏 Target token lengths: min=16, max=145
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: E-commerce Products
+Context: {'properties': {'product_id': {'type': '...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"term":{"brand":"Apple"}},"sort":[{"price":{"order":"desc"}}]}...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=301, max=318
+      📏 Target token lengths: min=16, max=150
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 132 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 132 input prompts
+   ✅ Created 132 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: Customer Support Tickets
+Context: {'properties': {'ticket_id': {'type...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":{"match":{"description":"login issues"}},"filter":{"range":{"created_date":...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=318, max=318
+      📏 Target token lengths: min=17, max=167
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+   🔄 Applying tokenization preprocessing to test data...
+Preprocessing test data:   0%|          | 0/1276 [00:00<?, ? examples/s]Preprocessing test data:  78%|███████▊  | 1000/1276 [00:00<00:00, 1404.68 examples/s]Preprocessing test data: 100%|██████████| 1276/1276 [00:00<00:00, 1380.11 examples/s]Preprocessing test data: 100%|██████████| 1276/1276 [00:00<00:00, 1383.73 examples/s]
+/Users/sseth938@apac.comcast.com/Desktop/work/practice/ml/llm/nl_elk/flant-t5/full_finetuning/finetuning.py:759: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+
+🔄 PREPROCESSING BATCH OF 1000 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 1000 input prompts
+   ✅ Created 1000 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: Event Management
+Context: {'properties': {'event_id': {'type': 'keywo...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":[{"term":{"is_online":true}},{"term":{"price":0}}],"filter":{"range":{"star...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=224, max=318
+      📏 Target token lengths: min=14, max=156
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+
+🔄 PREPROCESSING BATCH OF 276 EXAMPLES
+   📝 Creating prompts and targets...
+   ✅ Created 276 input prompts
+   ✅ Created 276 target queries
+
+   🔍 SAMPLE INPUT (first 150 chars): Convert the following natural language query to an Elasticsearch query.
+
+Domain: Customer Support Tickets
+Context: {'properties': {'ticket_id': {'type...
+   🔍 SAMPLE TARGET (first 100 chars): {"query":{"bool":{"must":[{"term":{"status":"open"}},{"term":{"priority":"high"}}]}}}...
+   🔤 Tokenizing inputs...
+   🔤 Tokenizing targets...
+   📊 TOKENIZATION RESULTS:
+      📏 Input token lengths: min=276, max=318
+      📏 Target token lengths: min=18, max=173
+   💡 DATA FLOW: Text prompts → Tokenizer → Numerical tokens → Training-ready format
+   ✅ Preprocessing complete!
+      📊 Final training dataset: 5132 samples
+      📊 Final test dataset: 1276 samples
+      🔤 Features: {'input_ids': Sequence(feature=Value(dtype='int32', id=None), length=-1, id=None), 'attention_mask': Sequence(feature=Value(dtype='int8', id=None), length=-1, id=None), 'labels': Sequence(feature=Value(dtype='int64', id=None), length=-1, id=None)}
+   💡 DATA FLOW: Raw dictionaries → HF Dataset → Tokenized → Ready for training
+   ✅ STEP 1 COMPLETED: Data is preprocessed and ready for training
+
+🤖 === STEP 2: MODEL INITIALIZATION ===
+   🎯 GOAL: Load pre-trained FLAN-T5 model and setup training infrastructure
+
+🤖 INITIALIZING FLAN-T5 TRAINER
+   📦 Model: google/flan-t5-large
+   📁 Output directory: ./flan-t5-nlq-finetuned
+   🔤 Loading tokenizer for google/flan-t5-large...
+   🔧 Added 11 JSON structure tokens to vocabulary
+   ✅ Tokenizer loaded! Vocab size: 32109
+   🧠 Loading pre-trained model google/flan-t5-large...
+   🔧 Resizing model embeddings to accommodate 11 new tokens...
+   ✅ Model embeddings resized! New vocab size: 32109
+   � Forcing CPU-only training for memory stability
+   ✅ Model loaded! Parameters: 783,111,168
+   🔧 Model dtype: torch.float32
+   💾 Device: cpu
+   📊 Loading evaluation metrics...
+   📊 Loading ROUGE metric...
+   📊 Loading BLEU metric...
+   ✅ Evaluation metrics loaded successfully!
+   💡 METRICS: ROUGE (overlap) + BLEU (precision) + Exact Match (accuracy)
+   💡 DATA FLOW: Pre-trained model → Fine-tuning → Domain-specific model
+   ✅ STEP 2 COMPLETED: Model and trainer are initialized
+
+🔥 === STEP 3: MODEL TRAINING ===
+   🎯 GOAL: Fine-tune the model on Natural Language to Elasticsearch Query task
+
+🚀 SETTING UP TRAINING PIPELINE
+   📦 Setting up data collator for dynamic padding...
+   ✅ Data collator configured!
+   ⚙️  Loading training arguments...
+
+⚙️  CONFIGURING TRAINING ARGUMENTS
+   📊 Training epochs: 10
+   📦 Batch size per device: 1
+   🔄 Gradient accumulation steps: 4
+   📈 Effective batch size: 1 × 4 = 4
+   🎯 Learning rate: 5e-5
+   ⚖️  Weight decay: 0.01
+   🔥 Warmup steps: 500
+   💾 Mixed precision: False
+   ✅ Training arguments configured!
+   💡 DATA FLOW: Model + Data + Training Args → Training Loop → Fine-tuned Model
+   📊 Using 50 samples for evaluation (small subset for memory efficiency)
+   🎯 Creating Hugging Face Trainer...
+   ✅ Trainer created successfully!
+
+🔥 STARTING TRAINING PROCESS
+   📊 Training samples: 5132
+   📊 Evaluation samples: 50
+   🧠 Model parameters: 783,111,168
+   📈 Estimated total training steps: 2566
+   📈 Evaluation every 1000 steps
+   📈 Saving checkpoints every 1000 steps
+
+   💡 TRAINING DATA FLOW:
+      1. 📦 Batch Creation: Select samples → Pad to same length
+      2. 🔀 Forward Pass: Input tokens → Model → Predictions
+      3. 📊 Loss Calculation: Compare predictions vs targets
+      4. ⬅️  Backward Pass: Calculate gradients
+      5. ⚡ Parameter Update: Apply gradients to model weights
+      6. 🔄 Repeat for all batches...
+
+   🚀 Beginning training loop...
+  0%|          | 0/2566 [00:00<?, ?it/s]Passing a tuple of `past_key_values` is deprecated and will be removed in Transformers v4.48.0. You should pass an instance of `EncoderDecoderCache` instead, e.g. `past_key_values=EncoderDecoderCache.from_legacy_cache(past_key_values)`.
+  0%|          | 1/2566 [01:21<57:56:43, 81.33s/it]  0%|          | 2/2566 [06:24<151:01:10, 212.04s/it]  0%|          | 3/2566 [11:19<177:46:16, 249.70s/it]  0%|          | 4/2566 [18:00<220:14:59, 309.48s/it]  0%|          | 5/2566 [25:20<253:35:59, 356.49s/it]  0%|          | 6/2566 [32:40<273:50:14, 385.08s/it]  0%|          | 7/2566 [43:57<341:20:55, 480.21s/it]  0%|          | 8/2566 [52:17<345:47:05, 486.64s/it]  0%|          | 9/2566 [1:00:31<347:14:31, 488.88s/it]  0%|          | 10/2566 [1:08:09<340:29:44, 479.57s/it]  0%|          | 11/2566 [1:15:03<325:55:23, 459.23s/it]  0%|          | 12/2566 [1:26:22<373:13:06, 526.07s/it]  1%|          | 13/2566 [1:34:55<370:26:34, 522.36s/it]  1%|          | 14/2566 [1:44:37<382:54:34, 540.15s/it]/Users/sseth938@apac.comcast.com/anaconda3/envs/ml/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
